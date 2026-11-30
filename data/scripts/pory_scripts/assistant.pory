@@ -101,7 +101,7 @@ script Assistant_SetMontoPrevLvlCap {
     special(ChoosePartyMon)
     lock
     faceplayer
-    if(var(VAR_0x8004) == PARTY_NOTHING_CHOSEN){
+    if(var(VAR_0x8004) == PARTY_SLOT_CANCEL){
     return
     }
     copyvar(PARTY_MON, VAR_0x8004)
@@ -123,7 +123,7 @@ script Assistant_MaxFriendship {
     special(ChoosePartyMon)
     lock
     faceplayer
-    if(var(VAR_0x8004) == PARTY_NOTHING_CHOSEN){
+    if(var(VAR_0x8004) == PARTY_SLOT_CANCEL){
     return
     }
     copyvar(PARTY_MON, VAR_0x8004)
@@ -141,7 +141,7 @@ script Assistant_HatchEgg {
     special(ChoosePartyMon)
     lock
     faceplayer
-    if(var(VAR_0x8004) == PARTY_NOTHING_CHOSEN){
+    if(var(VAR_0x8004) == PARTY_SLOT_CANCEL){
         return
     }
     specialvar(VAR_RESULT, ScriptGetPartyMonSpecies)
@@ -160,7 +160,7 @@ script Assistant_NatureChange {
     special(ChoosePartyMon)
     lock
     faceplayer
-    if(var(VAR_0x8004) == PARTY_NOTHING_CHOSEN){
+    if(var(VAR_0x8004) == PARTY_SLOT_CANCEL){
         return
     }
     bufferpartymonnick(STR_VAR_1,VAR_0x8004)
@@ -207,7 +207,7 @@ script Assistant_ResetEVs {
     special(ChoosePartyMon)
     lock
     faceplayer
-    if(var(VAR_0x8004) == PARTY_NOTHING_CHOSEN){
+    if(var(VAR_0x8004) == PARTY_SLOT_CANCEL){
     return
     }
     copyvar(PARTY_MON, VAR_0x8004)
@@ -226,7 +226,7 @@ script Assistant_SwapGender { //TODO figure out if you want it to be species spe
     special(ChoosePartyMon)
     lock
     faceplayer
-    if(var(VAR_0x8004) == PARTY_NOTHING_CHOSEN){
+    if(var(VAR_0x8004) == PARTY_SLOT_CANCEL){
     return
     }
     copyvar(PARTY_MON, VAR_0x8004)
@@ -273,7 +273,7 @@ script Assistant_LowerIVs {
     special(ChoosePartyMon)
     lock
     faceplayer
-    if(var(VAR_0x8004) == PARTY_NOTHING_CHOSEN){
+    if(var(VAR_0x8004) == PARTY_SLOT_CANCEL){
     return
     }
     copyvar(PARTY_MON, VAR_0x8004)

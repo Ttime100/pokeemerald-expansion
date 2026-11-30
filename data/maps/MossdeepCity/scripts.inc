@@ -997,7 +997,7 @@ MossdeepCity_EventScript_WhiteRockDeoxys_5:
 # 524 "data/maps/MossdeepCity/scripts.pory"
 	special ChoosePartyMon
 # 525 "data/maps/MossdeepCity/scripts.pory"
-	compare VAR_0x8004, PARTY_NOTHING_CHOSEN
+	compare VAR_0x8004, PARTY_SLOT_CANCEL
 	goto_if_eq MossdeepCity_EventScript_WhiteRockDeoxys_10
 MossdeepCity_EventScript_WhiteRockDeoxys_9:
 # 528 "data/maps/MossdeepCity/scripts.pory"
