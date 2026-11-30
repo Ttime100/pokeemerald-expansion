@@ -138,11 +138,7 @@ SlateportCity_Harbor_EventScript_AquaEscapeScene::
 	call_if_eq VAR_0x8008, 0, SlateportCity_Harbor_EventScript_SternApproachPlayer0
 # 70 "data/maps/SlateportCity_Harbor/scripts.pory"
 	call_if_eq VAR_0x8008, 1, SlateportCity_Harbor_EventScript_SternApproachPlayer1
-# 71 "data/maps/SlateportCity_Harbor/scripts.pory"
-	call_if_eq VAR_0x8008, 2, SlateportCity_Harbor_EventScript_SternApproachPlayer
-# 72 "data/maps/SlateportCity_Harbor/scripts.pory"
-	call_if_eq VAR_0x8008, 3, SlateportCity_Harbor_EventScript_SternApproachPlayer
-# 73 "data/maps/SlateportCity_Harbor/scripts.pory"
+	call_if_between VAR_0x8008, 2, 3, SlateportCity_Harbor_EventScript_SternApproachPlayer
 	msgbox SlateportCity_Harbor_Text_CaptSternWhyStealMySubmarine, MSGBOX_DEFAULT
 # 74 "data/maps/SlateportCity_Harbor/scripts.pory"
 	closemessage

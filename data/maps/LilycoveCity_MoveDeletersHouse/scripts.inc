@@ -32,11 +32,9 @@ LilycoveCity_MoveDeletersHouse_EventScript_MoveDeleter::
 LilycoveCity_MoveDeletersHouse_EventScript_ChooseMonAndMoveToForget::
 # 17 "data/maps/LilycoveCity_MoveDeletersHouse/scripts.pory"
 	msgbox LilycoveCity_MoveDeletersHouse_Text_WhichMonShouldForget, MSGBOX_DEFAULT
-# 18 "data/maps/LilycoveCity_MoveDeletersHouse/scripts.pory"
-	special ChoosePartyMon
-# 19 "data/maps/LilycoveCity_MoveDeletersHouse/scripts.pory"
-	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, LilycoveCity_MoveDeletersHouse_EventScript_ComeAgain
-# 20 "data/maps/LilycoveCity_MoveDeletersHouse/scripts.pory"
+	chooseboxmon SELECT_PC_MON_MOVE_DELETER
+	waitstate
+	goto_if_eq VAR_0x8004, PARTY_SLOT_CANCEL, LilycoveCity_MoveDeletersHouse_EventScript_ComeAgain
 	special IsSelectedMonEgg
 # 21 "data/maps/LilycoveCity_MoveDeletersHouse/scripts.pory"
 	goto_if_eq VAR_RESULT, TRUE, LilycoveCity_MoveDeletersHouse_EventScript_EggCantForgetMoves
@@ -280,7 +278,7 @@ HypertrainAll::
 # 157 "data/maps/LilycoveCity_MoveDeletersHouse/scripts.pory"
 	special ChoosePartyMon
 # 158 "data/maps/LilycoveCity_MoveDeletersHouse/scripts.pory"
-	compare VAR_0x8004, PARTY_NOTHING_CHOSEN
+	compare VAR_0x8004, PARTY_SLOT_CANCEL
 	goto_if_eq HypertrainAll_5
 # 163 "data/maps/LilycoveCity_MoveDeletersHouse/scripts.pory"
 	copyvar VAR_TEMP_1, VAR_0x8004
@@ -342,7 +340,7 @@ HypertrainOne::
 # 192 "data/maps/LilycoveCity_MoveDeletersHouse/scripts.pory"
 	special ChoosePartyMon
 # 193 "data/maps/LilycoveCity_MoveDeletersHouse/scripts.pory"
-	compare VAR_0x8004, PARTY_NOTHING_CHOSEN
+	compare VAR_0x8004, PARTY_SLOT_CANCEL
 	goto_if_eq HypertrainOne_5
 # 198 "data/maps/LilycoveCity_MoveDeletersHouse/scripts.pory"
 	copyvar VAR_TEMP_1, VAR_0x8004
