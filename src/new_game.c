@@ -107,7 +107,6 @@ static void SetDefaultOptions(void)
     gSaveBlock2Ptr->optionsBattleSceneOff = FALSE;
     gSaveBlock2Ptr->regionMapZoom = FALSE;
     gSaveBlock2Ptr->autoRun = TRUE;
-    gSaveBlock2Ptr->repel = FALSE;
 }
 
 static void ClearPokedexFlags(void)
@@ -184,6 +183,7 @@ void NewGameInitData(void)
     gSaveBlock2Ptr->gcnLinkFlags = 0;
     gSaveBlock2Ptr->pokeVialMaxCharges = 1;
     gSaveBlock2Ptr->pokeVialCharges = 1;
+    gSaveBlock2Ptr->repel = FALSE;
     InitPlayerTrainerId();
     PlayTimeCounter_Reset();
     ClearPokedexFlags();
