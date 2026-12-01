@@ -1091,84 +1091,88 @@ RustboroCity_DevonCorp_2F_EventScript_RogueScientist_4:
 # 551 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
 	setwildbattle SPECIES_GENESECT, 85, ITEM_DOUSE_DRIVE
 # 552 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	special BattleSetup_StartLegendaryBattle
+	setflag FLAG_NO_RUNNING
 # 553 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	setflag FLAG_DEFEATED_GENESECT
+	special BattleSetup_StartLegendaryBattle
 # 554 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	removeobject LOCALID_GENESECT
+	setflag FLAG_DEFEATED_GENESECT
 # 555 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	delay 20
+	clearflag FLAG_NO_RUNNING
 # 556 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	clearflag FLAG_HIDE_DEVON_CORP_2F_MR_STONE
+	removeobject LOCALID_GENESECT
 # 557 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	playse SE_EXIT
+	delay 20
 # 558 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	addobject LOCALID_MR_STONE
+	clearflag FLAG_HIDE_DEVON_CORP_2F_MR_STONE
 # 559 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	delay 10
+	playse SE_EXIT
 # 560 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	applymovement LOCALID_MAD_SCIENTIST, RustboroCity_DevonCorp_2F_Movement_MadScientistStepLeft
+	addobject LOCALID_MR_STONE
 # 561 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	waitmovement 0
+	delay 10
 # 562 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	applymovement LOCALID_MR_STONE, RustboroCity_DevonCorp_2F_Movement_MrStoneEnter
+	applymovement LOCALID_MAD_SCIENTIST, RustboroCity_DevonCorp_2F_Movement_MadScientistStepLeft
 # 563 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
 	waitmovement 0
 # 564 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+	applymovement LOCALID_MR_STONE, RustboroCity_DevonCorp_2F_Movement_MrStoneEnter
+# 565 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+	waitmovement 0
+# 566 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
 	compare VAR_FACING, DIR_NORTH
 	goto_if_eq RustboroCity_DevonCorp_2F_EventScript_RogueScientist_8
 RustboroCity_DevonCorp_2F_EventScript_RogueScientist_7:
-# 567 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+# 569 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
 	compare VAR_FACING, DIR_WEST
 	goto_if_eq RustboroCity_DevonCorp_2F_EventScript_RogueScientist_11
 RustboroCity_DevonCorp_2F_EventScript_RogueScientist_10:
-# 570 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	waitmovement 0
-# 571 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	delay 10
 # 572 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	msgbox RustboroCity_DevonCorp_2F_Text_MrStoneScoldScientist
+	waitmovement 0
 # 573 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+	delay 10
+# 574 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+	msgbox RustboroCity_DevonCorp_2F_Text_MrStoneScoldScientist
+# 575 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
 	compare VAR_FACING, DIR_NORTH
 	goto_if_eq RustboroCity_DevonCorp_2F_EventScript_RogueScientist_14
 RustboroCity_DevonCorp_2F_EventScript_RogueScientist_13:
-# 576 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+# 578 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
 	compare VAR_FACING, DIR_WEST
 	goto_if_eq RustboroCity_DevonCorp_2F_EventScript_RogueScientist_17
 RustboroCity_DevonCorp_2F_EventScript_RogueScientist_16:
-# 579 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	waitmovement 0
-# 580 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	delay 10
 # 581 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	msgbox RustboroCity_DevonCorp_2F_Text_MrStoneToPlayer
-# 582 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	applymovement LOCALID_MR_STONE, Common_Movement_FaceLeft
-# 583 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
 	waitmovement 0
-# 584 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+# 582 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
 	delay 10
+# 583 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+	msgbox RustboroCity_DevonCorp_2F_Text_MrStoneToPlayer
+# 584 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+	applymovement LOCALID_MR_STONE, Common_Movement_FaceLeft
 # 585 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	msgbox RustboroCity_DevonCorp_2F_Text_MrStoneLetsGo
+	waitmovement 0
 # 586 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	closemessage
+	delay 10
 # 587 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	delay 20
+	msgbox RustboroCity_DevonCorp_2F_Text_MrStoneLetsGo
 # 588 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	fadescreen FADE_TO_BLACK
+	closemessage
 # 589 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	setflag FLAG_HIDE_GENESECT_EVENT
-# 590 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	setflag FLAG_HIDE_DEVON_CORP_2F_MR_STONE
-# 591 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	removeobject LOCALID_MAD_SCIENTIST
-# 592 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	removeobject LOCALID_MR_STONE
-# 593 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
 	delay 20
+# 590 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+	fadescreen FADE_TO_BLACK
+# 591 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+	setflag FLAG_HIDE_GENESECT_EVENT
+# 592 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+	setflag FLAG_HIDE_DEVON_CORP_2F_MR_STONE
+# 593 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+	removeobject LOCALID_MAD_SCIENTIST
 # 594 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	fadescreen FADE_FROM_BLACK
+	removeobject LOCALID_MR_STONE
 # 595 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+	delay 20
+# 596 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+	fadescreen FADE_FROM_BLACK
+# 597 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
 	release
 	end
 
@@ -1191,68 +1195,68 @@ RustboroCity_DevonCorp_2F_EventScript_RogueScientist_5:
 	goto RustboroCity_DevonCorp_2F_EventScript_RogueScientist_4
 
 RustboroCity_DevonCorp_2F_EventScript_RogueScientist_8:
-# 565 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+# 567 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp
 	goto RustboroCity_DevonCorp_2F_EventScript_RogueScientist_7
 
 RustboroCity_DevonCorp_2F_EventScript_RogueScientist_11:
-# 568 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+# 570 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceLeft
 	goto RustboroCity_DevonCorp_2F_EventScript_RogueScientist_10
 
 RustboroCity_DevonCorp_2F_EventScript_RogueScientist_14:
-# 574 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+# 576 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
 	applymovement LOCALID_MR_STONE, Common_Movement_FaceDown
 	goto RustboroCity_DevonCorp_2F_EventScript_RogueScientist_13
 
 RustboroCity_DevonCorp_2F_EventScript_RogueScientist_17:
-# 577 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+# 579 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
 	applymovement LOCALID_MR_STONE, Common_Movement_FaceRight
 	goto RustboroCity_DevonCorp_2F_EventScript_RogueScientist_16
 
 
-# 599 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-RustboroCity_DevonCorp_2F_Movement_GenesectAttackOnSouth:
-# 600 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	face_down
 # 601 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	walk_down
+RustboroCity_DevonCorp_2F_Movement_GenesectAttackOnSouth:
 # 602 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	face_right
-# 603 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	step_end
-
-# 606 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-RustboroCity_DevonCorp_2F_Movement_GenesectAttackOnEast:
-# 607 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
 	face_down
-# 608 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+# 603 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
 	walk_down
-# 609 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	walk_right
-# 610 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	walk_right
-# 611 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	face_up
-# 612 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	step_end
-
-# 615 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-RustboroCity_DevonCorp_2F_Movement_MadScientistStepLeft:
-# 616 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	walk_left
-# 617 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+# 604 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
 	face_right
-# 618 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+# 605 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
 	step_end
 
-# 621 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-RustboroCity_DevonCorp_2F_Movement_MrStoneEnter:
-# 622 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+# 608 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+RustboroCity_DevonCorp_2F_Movement_GenesectAttackOnEast:
+# 609 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+	face_down
+# 610 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
 	walk_down
+# 611 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+	walk_right
+# 612 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+	walk_right
+# 613 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+	face_up
+# 614 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+	step_end
+
+# 617 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+RustboroCity_DevonCorp_2F_Movement_MadScientistStepLeft:
+# 618 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+	walk_left
+# 619 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+	face_right
+# 620 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+	step_end
+
 # 623 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
-	face_left
+RustboroCity_DevonCorp_2F_Movement_MrStoneEnter:
 # 624 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+	walk_down
+# 625 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+	face_left
+# 626 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
 	step_end
 
 RustboroCity_DevonCorp_2F_EventScript_FossilScientist_Custom_Text_0:
@@ -1297,7 +1301,7 @@ RustboroCity_DevonCorp_2F_Text_MultipleFossilsPickOne::
 	.string "fossils for regeneration?$"
 
 RustboroCity_DevonCorp_2F_Text_ScientistMonologue::
-# 627 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+# 629 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
 	.string "Three hundred million years of\n"
 	.string "predatory instincts…\l"
 	.string "perfected by modern engineering.\p"
@@ -1307,14 +1311,14 @@ RustboroCity_DevonCorp_2F_Text_ScientistMonologue::
 	.string "fares against an unfiltered weapon.$"
 
 RustboroCity_DevonCorp_2F_Text_MrStoneScoldScientist::
-# 637 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+# 639 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
 	.string "Mr. Stone: Unbelievable…\n"
 	.string "What on Earth were you thinking,\l"
 	.string "putting lives at risk?!\p"
 	.string "I'll deal with you later.$"
 
 RustboroCity_DevonCorp_2F_Text_MrStoneToPlayer::
-# 644 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+# 646 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
 	.string "…Ah, {PLAYER}.\n"
 	.string "Thank goodness you were here.\p"
 	.string "He has gone entirely mad\n"
@@ -1323,6 +1327,6 @@ RustboroCity_DevonCorp_2F_Text_MrStoneToPlayer::
 	.string "we can never fully repay.$"
 
 RustboroCity_DevonCorp_2F_Text_MrStoneLetsGo::
-# 653 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
+# 655 "data/maps/RustboroCity_DevonCorp_2F/scripts.pory"
 	.string "Let's go. We have much to discuss\n"
 	.string "regarding your reckless behavior.$"

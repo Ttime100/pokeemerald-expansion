@@ -549,8 +549,10 @@ script RustboroCity_DevonCorp_2F_EventScript_RogueScientist {
     delay(40)
     waitmoncry
     setwildbattle(SPECIES_GENESECT, 85, ITEM_DOUSE_DRIVE)
+	setflag(FLAG_NO_RUNNING)
     special(BattleSetup_StartLegendaryBattle)
     setflag(FLAG_DEFEATED_GENESECT)
+	clearflag(FLAG_NO_RUNNING)
 	removeobject(LOCALID_GENESECT)
 	delay(20)
 	clearflag(FLAG_HIDE_DEVON_CORP_2F_MR_STONE)
