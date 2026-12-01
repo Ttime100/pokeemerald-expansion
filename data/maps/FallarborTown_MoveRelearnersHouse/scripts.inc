@@ -54,7 +54,9 @@ FallarborTown_MoveRelearnersHouse_EventScript_ChooseMon::
 	chooseboxmon SELECT_PC_MON_MOVE_RELEARNER
 # 28 "data/maps/FallarborTown_MoveRelearnersHouse/scripts.pory"
 	waitstate
+# 29 "data/maps/FallarborTown_MoveRelearnersHouse/scripts.pory"
 	goto_if_eq VAR_0x8004, PARTY_SLOT_CANCEL, FallarborTown_MoveRelearnersHouse_EventScript_ComeBackWithHeartScale
+# 30 "data/maps/FallarborTown_MoveRelearnersHouse/scripts.pory"
 	special IsSelectedMonEgg
 # 31 "data/maps/FallarborTown_MoveRelearnersHouse/scripts.pory"
 	goto_if_eq VAR_RESULT, TRUE, FallarborTown_MoveRelearnersHouse_EventScript_CantTeachEgg
