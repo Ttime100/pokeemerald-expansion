@@ -25,6 +25,11 @@
 #include "trainer_hill.h"
 #include "test_runner.h"
 #include "constants/rgb.h"
+#include "pokenav.h"
+#include "palette.h"
+#include "field_effect.h"
+#include "constants/field_effects.h"
+#include "rayquaza_scene.h"
 
 static void VBlankIntr(void);
 static void HBlankIntr(void);
@@ -131,6 +136,14 @@ void AgbMain(void)
     AgbMainLoop();
 }
 
+static bool8 IsUnsafeOverworldFieldEffectActive(void)
+{
+    if (gMain.callback2 != CB2_Overworld)
+        return FALSE;
+
+    return FieldEffectActiveListContains(FLDEFF_USE_SURF);
+}
+
 void AgbMainLoop(void)
 {
     for (;;)
@@ -164,6 +177,38 @@ void AgbMainLoop(void)
                 gLinkTransferringData = TRUE;
                 UpdateLinkAndCallCallbacks();
                 gLinkTransferringData = FALSE;
+            }
+        }
+        {
+            u8 extraSpeedPasses = 0;
+            if (gSaveBlock2Ptr != NULL
+             && !gLinkTransferringData
+             && !Overworld_SendKeysToLinkIsRunning()
+             && !Overworld_RecvKeysFromLinkIsRunning()
+             && !IsPokenavRegionMapActive()
+             && !gPaletteFade.active
+             && !IsUnsafeOverworldFieldEffectActive()
+             && !IsRayquazaSceneActive())
+            {
+                if (gSaveBlock2Ptr->optionsGameSpeed == OPTIONS_GAME_SPEED_FAST)
+                    extraSpeedPasses = 1;
+                else if (gSaveBlock2Ptr->optionsGameSpeed == OPTIONS_GAME_SPEED_FASTEST)
+                    extraSpeedPasses = 3;
+            }
+
+            while (extraSpeedPasses > 0)
+            {
+                u16 savedNewKeys = gMain.newKeys;
+                u16 savedNewAndRepeatedKeys = gMain.newAndRepeatedKeys;
+
+                gMain.newKeys = 0;
+                gMain.newAndRepeatedKeys = 0;
+
+                UpdateLinkAndCallCallbacks();
+
+                gMain.newKeys = savedNewKeys;
+                gMain.newAndRepeatedKeys = savedNewAndRepeatedKeys;
+                extraSpeedPasses--;
             }
         }
 

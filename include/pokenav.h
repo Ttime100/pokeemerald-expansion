@@ -443,6 +443,7 @@ bool32 IsRegionMapLoopedTaskActive(void);
 void FreeRegionMapSubstruct1(void);
 void FreeRegionMapSubstruct2(void);
 void UpdateRegionMapHelpBarText(void);
+bool32 IsPokenavRegionMapActive(void);
 
 // pokenav_conditions.c
 bool32 PokenavCallback_Init_ConditionGraph_Party(void);
