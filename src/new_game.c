@@ -107,6 +107,7 @@ static void SetDefaultOptions(void)
     gSaveBlock2Ptr->optionsBattleSceneOff = FALSE;
     gSaveBlock2Ptr->regionMapZoom = FALSE;
     gSaveBlock2Ptr->autoRun = TRUE;
+    gSaveBlock2Ptr->optionsGameSpeed = OPTIONS_GAME_SPEED_NORMAL;
 }
 
 static void ClearPokedexFlags(void)

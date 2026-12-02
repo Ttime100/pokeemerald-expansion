@@ -1204,6 +1204,13 @@ static void Cmd_waitmessage(void)
         else
         {
             u16 toWait = cmd->time;
+            if (gSaveBlock2Ptr != NULL)
+            {
+                if (gSaveBlock2Ptr->optionsGameSpeed == OPTIONS_GAME_SPEED_FASTEST)
+                    toWait = max(1, toWait / 4);
+                else if (gSaveBlock2Ptr->optionsGameSpeed == OPTIONS_GAME_SPEED_FAST)
+                    toWait = max(1, toWait / 2);
+            }
             if (gTestRunnerHeadless)
                 gPauseCounterBattle = toWait;
             if (++gPauseCounterBattle >= toWait)

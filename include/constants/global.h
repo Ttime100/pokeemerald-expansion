@@ -246,6 +246,10 @@ enum Gender
 #define OPTIONS_BATTLE_STYLE_SHIFT 0
 #define OPTIONS_BATTLE_STYLE_SET 1
 
+#define OPTIONS_GAME_SPEED_NORMAL 0
+#define OPTIONS_GAME_SPEED_FAST 1
+#define OPTIONS_GAME_SPEED_FASTEST 2
+
 enum __attribute__((packed)) Direction
 {
     DIR_NONE,

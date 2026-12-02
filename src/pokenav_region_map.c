@@ -25,6 +25,8 @@
 
 #define NUM_CITY_MAPS 22
 
+EWRAM_DATA static bool8 sRegionMapActive = FALSE;
+
 struct Pokenav_RegionMapMenu
 {
     u8 unused[12];
@@ -255,7 +257,7 @@ bool32 OpenPokenavRegionMap(void)
     struct Pokenav_RegionMapGfx *state = AllocSubstruct(POKENAV_SUBSTRUCT_REGION_MAP_ZOOM, sizeof(struct Pokenav_RegionMapGfx));
     if (!state)
         return FALSE;
-
+    sRegionMapActive = TRUE;
     state->loopTaskId = CreateLoopedTask(LoopedTask_OpenRegionMap, 1);
     state->isTaskActiveCB = GetCurrentLoopedTaskActive;
     return TRUE;
@@ -284,6 +286,7 @@ void FreeRegionMapSubstruct2(void)
     FreePokenavSubstruct(POKENAV_SUBSTRUCT_REGION_MAP_ZOOM);
     SetPokenavVBlankCallback();
     SetBgMode(0);
+    sRegionMapActive = FALSE;
 }
 
 static void VBlankCB_RegionMap(void)
@@ -501,6 +504,7 @@ static u32 LoopedTask_TreatAsPokeNavFlyMap(s32 taskState)
         struct RegionMap* regionMap = GetSubstructPtr(POKENAV_SUBSTRUCT_REGION_MAP);
         SetFlyDestination(regionMap);
         gSkipShowMonAnim = TRUE;
+        sRegionMapActive = FALSE;
         ReturnToFieldFromFlyMapSelect();
 
         return LT_FINISH;
@@ -787,4 +791,9 @@ void UpdateRegionMapHelpBarText(void)
         else
             PrintHelpBarText(HELPBAR_MAP_ZOOMED_OUT);
     }
+}
+
+bool32 IsPokenavRegionMapActive(void)
+{
+    return sRegionMapActive;
 }
