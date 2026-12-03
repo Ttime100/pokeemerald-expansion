@@ -1055,9 +1055,10 @@ enum __attribute__((packed)) Item
     // Newly Added Legendary Story Items
     ITEM_LIBERTY_PASS = 874,
     ITEM_MEMBER_CARD = 875,
+    ITEM_CONVERTIBLE_BIKE = 876,
 
     // Newly Added Poké Balls
-    ITEM_LAVA_BALL = 876,
+    ITEM_LAVA_BALL = 877,
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,

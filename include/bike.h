@@ -94,5 +94,10 @@ void Bike_UpdateBikeCounterSpeed(u8 counter);
 enum PlayerSpeed GetPlayerSpeed(void);
 void Bike_HandleBumpySlopeJump(void);
 bool32 IsRunningDisallowed(u8 metatile);
+#include "task.h"
+bool8 CanOpenConvertibleBikeMenu(void);
+void ShowConvertibleBikeModeMenu_SelectMode(TaskFunc onComplete);
+void ShowConvertibleBikeModeMenu_RButton(void);
+void SetConvertibleBikeMode(u8 mode, bool8 alreadyRiding);
 
 #endif // GUARD_BIKE_H
