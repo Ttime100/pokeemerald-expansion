@@ -11,6 +11,12 @@
 #include "wild_encounter.h"
 #include "wild_encounter_ow.h"
 #include "constants/songs.h"
+#include "menu.h"
+#include "window.h"
+#include "text.h"
+#include "script.h"
+#include "event_data.h"
+#include "malloc.h"
 
 // this file's functions
 static void MovePlayerOnMachBike(enum Direction, u16, u16);
@@ -1365,4 +1371,238 @@ bool32 IsRunningDisallowed(u8 metatile)
         return TRUE;
 
     return FALSE;
+}
+
+#define BIKE_MODE_MACH 0
+#define BIKE_MODE_ACRO 1
+
+enum {
+    BIKE_MENU_CURSOR_MACH = 0,
+    BIKE_MENU_CURSOR_ACRO = 1,
+};
+
+struct ConvertibleBikeMenuState {
+    u8 windowId;
+    u8 cursor;
+    bool8 highlightActive;
+    TaskFunc onComplete;
+};
+
+static EWRAM_DATA struct ConvertibleBikeMenuState *sBikeMenuState = NULL;
+
+static void Task_ConvertibleBikeModeMenu(u8 taskId);
+static void DrawConvertibleBikeModeMenu(void);
+static void CloseConvertibleBikeModeMenu(u8 taskId);
+
+static const struct WindowTemplate sConvertibleBikeWindowTemplate = {
+    .bg = 0,
+    .tilemapLeft = 21,
+    .tilemapTop = 1,
+    .width = 8,
+    .height = 4,
+    .paletteNum = 15,
+    .baseBlock = 0x100,
+};
+
+bool8 CanOpenConvertibleBikeMenu(void)
+{
+    s16 x, y;
+    u8 behavior;
+    struct ObjectEvent *playerObjEvent;
+
+    if (!(gPlayerAvatar.flags & (PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE)))
+        return FALSE;
+
+    if (ScriptContext_IsEnabled())
+        return FALSE;
+
+    if (FlagGet(FLAG_SYS_CYCLING_ROAD) == TRUE)
+        return FALSE;
+
+    playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
+    behavior = playerObjEvent->currentMetatileBehavior;
+
+    if (MetatileBehavior_IsVerticalRail(behavior)
+     || MetatileBehavior_IsHorizontalRail(behavior)
+     || MetatileBehavior_IsIsolatedVerticalRail(behavior)
+     || MetatileBehavior_IsIsolatedHorizontalRail(behavior)
+     || MetatileBehavior_IsBumpySlope(behavior)
+     || MetatileBehavior_IsCyclingRoadPullDownTile(behavior))
+        return FALSE;
+
+    PlayerGetDestCoords(&x, &y);
+    behavior = MapGridGetMetatileBehaviorAt(x, y);
+    if (MetatileBehavior_IsVerticalRail(behavior)
+     || MetatileBehavior_IsHorizontalRail(behavior)
+     || MetatileBehavior_IsIsolatedVerticalRail(behavior)
+     || MetatileBehavior_IsIsolatedHorizontalRail(behavior))
+        return FALSE;
+
+    if (playerObjEvent->facingDirectionLocked
+     || gPlayerAvatar.acroBikeState == ACRO_STATE_BUNNY_HOP
+     || gPlayerAvatar.acroBikeState == ACRO_STATE_SIDE_JUMP
+     || gPlayerAvatar.acroBikeState == ACRO_STATE_TURN_JUMP)
+        return FALSE;
+
+    return TRUE;
+}
+
+static u8 GetActiveRidingBikeMode(void)
+{
+    if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_ACRO_BIKE)
+        return BIKE_MODE_ACRO;
+    return BIKE_MODE_MACH;
+}
+
+static void StartConvertibleBikeModeMenu(bool8 highlightActive, TaskFunc onComplete)
+{
+    u8 taskId;
+
+    if (sBikeMenuState != NULL)
+        return;
+
+    sBikeMenuState = AllocZeroed(sizeof(*sBikeMenuState));
+    if (sBikeMenuState == NULL)
+        return;
+
+    sBikeMenuState->highlightActive = highlightActive;
+    sBikeMenuState->onComplete = onComplete;
+    sBikeMenuState->cursor = highlightActive ? GetActiveRidingBikeMode() : BIKE_MENU_CURSOR_MACH;
+
+    sBikeMenuState->windowId = AddWindow(&sConvertibleBikeWindowTemplate);
+    DrawStdWindowFrame(sBikeMenuState->windowId, FALSE);
+    DrawConvertibleBikeModeMenu();
+    CopyWindowToVram(sBikeMenuState->windowId, COPYWIN_FULL);
+
+    FreezeObjectEvents();
+    taskId = CreateTask(Task_ConvertibleBikeModeMenu, 80);
+    gTasks[taskId].data[0] = sBikeMenuState->windowId;
+}
+
+void ShowConvertibleBikeModeMenu_SelectMode(TaskFunc onComplete)
+{
+    StartConvertibleBikeModeMenu(FALSE, onComplete);
+}
+
+void ShowConvertibleBikeModeMenu_RButton(void)
+{
+    StartConvertibleBikeModeMenu(TRUE, NULL);
+}
+
+void SetConvertibleBikeMode(u8 mode, bool8 alreadyRiding)
+{
+    u8 targetMode = (mode == BIKE_MODE_ACRO) ? BIKE_MODE_ACRO : BIKE_MODE_MACH;
+
+    if (alreadyRiding)
+    {
+        u32 flags = gPlayerAvatar.flags & ~(PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE);
+        if (targetMode == BIKE_MODE_MACH)
+            flags |= PLAYER_AVATAR_FLAG_MACH_BIKE;
+        else
+            flags |= PLAYER_AVATAR_FLAG_ACRO_BIKE;
+
+        gPlayerAvatar.acroBikeState = 0;
+        BikeClearState(0, 0);
+        SetPlayerAvatarTransitionFlags(flags);
+    }
+}
+
+static void DrawConvertibleBikeModeMenu(void)
+{
+    u8 activeMode = GetActiveRidingBikeMode();
+    u8 machColor = TEXT_COLOR_DARK_GRAY;
+    u8 acroColor = TEXT_COLOR_DARK_GRAY;
+    static const u8 sArrowText[] = { CHAR_BLACK_TRIANGLE, EOS };
+    static const u8 sSpaceText[] = { CHAR_SPACE, EOS };
+
+    if (sBikeMenuState->highlightActive)
+    {
+        if (activeMode == BIKE_MODE_MACH)
+            machColor = TEXT_COLOR_GREEN;
+        else
+            acroColor = TEXT_COLOR_GREEN;
+    }
+
+    FillWindowPixelBuffer(sBikeMenuState->windowId, PIXEL_FILL(1));
+
+    AddTextPrinterParameterized4(sBikeMenuState->windowId, FONT_NORMAL, 2, 1, 0, 0,
+        (const u8[]){ TEXT_COLOR_TRANSPARENT, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY }, TEXT_SKIP_DRAW,
+        (sBikeMenuState->cursor == BIKE_MENU_CURSOR_MACH) ? sArrowText : sSpaceText);
+
+    AddTextPrinterParameterized4(sBikeMenuState->windowId, FONT_NORMAL, 12, 1, 0, 0,
+        (const u8[]){ TEXT_COLOR_TRANSPARENT, machColor, TEXT_COLOR_LIGHT_GRAY }, TEXT_SKIP_DRAW,
+        COMPOUND_STRING("Mach"));
+
+    AddTextPrinterParameterized4(sBikeMenuState->windowId, FONT_NORMAL, 2, 17, 0, 0,
+        (const u8[]){ TEXT_COLOR_TRANSPARENT, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY }, TEXT_SKIP_DRAW,
+        (sBikeMenuState->cursor == BIKE_MENU_CURSOR_ACRO) ? sArrowText : sSpaceText);
+
+    AddTextPrinterParameterized4(sBikeMenuState->windowId, FONT_NORMAL, 12, 17, 0, 0,
+        (const u8[]){ TEXT_COLOR_TRANSPARENT, acroColor, TEXT_COLOR_LIGHT_GRAY }, TEXT_SKIP_DRAW,
+        COMPOUND_STRING("Acro"));
+}
+
+static void CloseConvertibleBikeModeMenu(u8 taskId)
+{
+    if (sBikeMenuState != NULL)
+    {
+        ClearStdWindowAndFrameToTransparent(sBikeMenuState->windowId, TRUE);
+        RemoveWindow(sBikeMenuState->windowId);
+        FREE_AND_SET_NULL(sBikeMenuState);
+    }
+    UnfreezeObjectEvents();
+    UnlockPlayerFieldControls();
+    DestroyTask(taskId);
+}
+
+static void Task_ConvertibleBikeModeMenu(u8 taskId)
+{
+    if (JOY_NEW(DPAD_UP))
+    {
+        if (sBikeMenuState->cursor != BIKE_MENU_CURSOR_MACH)
+        {
+            sBikeMenuState->cursor = BIKE_MENU_CURSOR_MACH;
+            PlaySE(SE_SELECT);
+            DrawConvertibleBikeModeMenu();
+            CopyWindowToVram(sBikeMenuState->windowId, COPYWIN_GFX);
+        }
+    }
+    else if (JOY_NEW(DPAD_DOWN))
+    {
+        if (sBikeMenuState->cursor != BIKE_MENU_CURSOR_ACRO)
+        {
+            sBikeMenuState->cursor = BIKE_MENU_CURSOR_ACRO;
+            PlaySE(SE_SELECT);
+            DrawConvertibleBikeModeMenu();
+            CopyWindowToVram(sBikeMenuState->windowId, COPYWIN_GFX);
+        }
+    }
+    else if (JOY_NEW(B_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        CloseConvertibleBikeModeMenu(taskId);
+    }
+    else if (JOY_NEW(A_BUTTON))
+    {
+        u8 chosenMode = (sBikeMenuState->cursor == BIKE_MENU_CURSOR_ACRO) ? BIKE_MODE_ACRO : BIKE_MODE_MACH;
+        TaskFunc callback = sBikeMenuState->onComplete;
+        bool8 highlightActive = sBikeMenuState->highlightActive;
+
+        PlaySE(SE_SELECT);
+
+        if (highlightActive && chosenMode == GetActiveRidingBikeMode())
+        {
+            CloseConvertibleBikeModeMenu(taskId);
+            return;
+        }
+
+        SetConvertibleBikeMode(chosenMode, highlightActive);
+        CloseConvertibleBikeModeMenu(taskId);
+
+        if (callback != NULL)
+        {
+            u8 cbTaskId = CreateTask(callback, 80);
+            gTasks[cbTaskId].data[0] = chosenMode;
+        }
+    }
 }

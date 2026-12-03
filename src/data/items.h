@@ -14040,6 +14040,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_AcroBike,
     },
 
+    [ITEM_CONVERTIBLE_BIKE] =
+    {
+        .name = ITEM_NAME("Convertible Bike"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A convertible bike\n"
+            "that has gears for\n"
+            "speed and tricks."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_FIELD,
+        .fieldUseFunc = ItemUseOutOfBattle_Bike,
+        .iconPic = gItemIcon_AcroBike,
+        .iconPalette = gItemIconPalette_AcroBike,
+    },
+
     [ITEM_OLD_ROD] =
     {
         .name = ITEM_NAME("Old Rod"),

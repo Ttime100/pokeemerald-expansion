@@ -296,13 +296,41 @@ void ItemUseOutOfBattle_Bike(u8 taskId)
     }
 }
 
+static void Task_FinishMountingConvertibleBike(u8 taskId)
+{
+    u8 chosenMode = gTasks[taskId].data[0];
+    u32 bikeFlag = (chosenMode == 1) ? PLAYER_AVATAR_FLAG_ACRO_BIKE : PLAYER_AVATAR_FLAG_MACH_BIKE;
+
+    DestroyTask(taskId);
+    GetOnOffBike(bikeFlag);
+    FollowerNPC_HandleBike();
+    ScriptUnfreezeObjectEvents();
+    UnlockPlayerFieldControls();
+}
+
 static void ItemUseOnFieldCB_Bike(u8 taskId)
 {
+    if (gSpecialVar_ItemId == ITEM_CONVERTIBLE_BIKE)
+    {
+        if (gPlayerAvatar.flags & (PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE))
+        {
+            GetOnOffBike(0);
+            FollowerNPC_HandleBike();
+            ScriptUnfreezeObjectEvents();
+            UnlockPlayerFieldControls();
+            DestroyTask(taskId);
+            return;
+        }
+        DestroyTask(taskId);
+        ShowConvertibleBikeModeMenu_SelectMode(Task_FinishMountingConvertibleBike);
+        return;
+    }
+
     if (GetItemSecondaryId(gSpecialVar_ItemId) == STANDARD_BIKE)
         GetOnOffBike(PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE);
     else if (GetItemSecondaryId(gSpecialVar_ItemId) == MACH_BIKE)
         GetOnOffBike(PLAYER_AVATAR_FLAG_MACH_BIKE);
-    else // ACRO_BIKE
+    else
         GetOnOffBike(PLAYER_AVATAR_FLAG_ACRO_BIKE);
 
     FollowerNPC_HandleBike();
