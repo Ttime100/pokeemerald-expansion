@@ -3,7 +3,6 @@
   "name": "MauvilleCity_BikeShop",
   "layout": "LAYOUT_MAUVILLE_CITY_BIKE_SHOP",
   "music": "MUS_RUSTBORO",
-  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_MAUVILLE_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
@@ -25,7 +24,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "MauvilleCity_BikeShop_EventScript_Rydel",
+      "script": "MauvilleCity_BikeShop_EventScript_Rydel_New",
       "flag": "0"
     },
     {
@@ -76,5 +75,6 @@
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "MauvilleCity_BikeShop_EventScript_AcroBikeHandbook"
     }
-  ]
+  ],
+  "region": "REGION_HOENN"
 }
