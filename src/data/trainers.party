@@ -25554,6 +25554,75 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Ice Beam
 - Slack Off
 
+=== TRAINER_MICHAEL ===
+Name: Michael
+Class: Cooltrainer
+Pic: Cooltrainer M
+Gender: Male
+Music: Rich
+Double Battle: No
+AI: Basic Trainer / Smart Switching / Assume Stab
+
+Hariyama (M) @ Flame Orb
+Ability: Guts
+Level: 92
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Close Combat
+- Knock Off
+- Bullet Punch
+- Ice Punch
+
+Fearow (M) @ Scope Lens
+Ability: Sniper
+Level: 92
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Drill Peck
+- Double-Edge
+- Drill Run
+- U-turn
+
+Raichu (M) @ Focus Sash
+Ability: Lightning Rod
+Level: 92
+Nature: Timid
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Thunderbolt
+- Surf
+- Grass Knot
+- Nasty Plot
+
+Scizor (M) @ Leftovers
+Ability: Technician
+Level: 92
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Bullet Punch
+- U-turn
+- Close Combat
+- Swords Dance
+
+Venusaur (M) @ Black Sludge
+Ability: Chlorophyll
+Level: 93
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Giga Drain
+- Sludge Bomb
+- Earth Power
+- Sleep Powder
+
+Feraligatr (M) @ Life Orb
+Ability: Sheer Force
+Level: 93
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+- Liquidation
+- Crunch
+- Ice Punch
+- Dragon Dance
+
 === TRAINER_RED ===
 Name: Red
 Class: Rival
