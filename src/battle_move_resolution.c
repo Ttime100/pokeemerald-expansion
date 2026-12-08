@@ -1790,6 +1790,8 @@ static enum CancelerResult CancelerCastform(struct BattleCalcValues *cv)
     u16 weatherResult = CastformTriggerWeatherChange(cv->battlerAtk, cv->move);
     if (weatherResult != 0)
     {
+        enum WeatherFailure result = WEATHER_FAILURE_SAME_WEATHER;
+
         if (weatherResult == B_WEATHER_RAIN_NORMAL)
             TryChangeBattleWeather(cv->battlerAtk, BATTLE_WEATHER_RAIN, ABILITY_FORECAST);
         else if (weatherResult == B_WEATHER_SUN_NORMAL)
@@ -1798,12 +1800,15 @@ static enum CancelerResult CancelerCastform(struct BattleCalcValues *cv)
             TryChangeBattleWeather(cv->battlerAtk, BATTLE_WEATHER_HAIL, ABILITY_FORECAST);
         else if (weatherResult == B_WEATHER_SANDSTORM)
             TryChangeBattleWeather(cv->battlerAtk, BATTLE_WEATHER_SANDSTORM, ABILITY_FORECAST);
-
-        gBattlerAbility = cv->battlerAtk;
-        BattleScriptCall(BattleScript_WeatherAbilityActivates);
-        AbilityBattleEffects(ABILITYEFFECT_ON_WEATHER, 0, ABILITY_NONE, 0, 0);
-        gProtectStructs[cv->battlerAtk].castformForecastDone = TRUE;
-        return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
+        
+        if (result == WEATHER_FAILURE_SUCCESS)
+        {
+            gBattlerAbility = cv->battlerAtk;
+            BattleScriptCall(BattleScript_WeatherAbilityActivates);
+            AbilityBattleEffects(ABILITYEFFECT_ON_WEATHER, 0, ABILITY_NONE, 0, 0);
+            gProtectStructs[cv->battlerAtk].castformForecastDone = TRUE;
+            return CANCELER_RESULT_RUN_SCRIPT_AND_INCREMENT;
+        }
     }
     return CANCELER_RESULT_SUCCESS;
 }
