@@ -2742,7 +2742,7 @@ bool32 TryFieldEffects(enum FieldEffectCases caseId)
             gStartingStatuses.weatherFog = gStartingStatuses.weatherFogTemporary = FALSE;
             return effect;
         }
-                else if (gStartingStatuses.sunPrimal)
+        else if (gStartingStatuses.sunPrimal)
         {
             gBattleWeather = B_WEATHER_SUN_PRIMAL;
             gBattleScripting.animArg1 = B_ANIM_SUN_CONTINUES; 
