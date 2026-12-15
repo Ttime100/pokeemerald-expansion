@@ -346,7 +346,6 @@ static void RemoveAllTerrains(void);
 static void ResetValuesForCalledMove(void);
 static bool32 IsCastform(u32 battler);
 u16 CastformTriggerWeatherChange(u32 battler, u16 move);
-static bool32 CanAbilityShieldActivateForBattler(enum BattlerId battler);
 static void PlayAnimation(enum BattlerId battler, u8 animId, const u16 *argPtr, const u8 *nextInstr);
 
 static void Cmd_attackcanceler(void);
