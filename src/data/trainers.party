@@ -5426,6 +5426,7 @@ Gender: Male
 Music: Hiker
 Double Battle: No
 AI: Basic Trainer
+Starting Status: Weather Sun
 
 Camerupt @ Sitrus Berry
 Ability: Solid Rock
@@ -5462,6 +5463,7 @@ Gender: Male
 Music: Hiker
 Double Battle: No
 AI: Basic Trainer
+Starting Status: Weather Sun
 
 Magcargo @ Sitrus Berry
 Ability: Flame Body
@@ -5501,6 +5503,7 @@ Gender: Male
 Music: Hiker
 Double Battle: No
 AI: Basic Trainer
+Starting Status: Weather Sun
 
 Houndoom
 Ability: Flash Fire
@@ -5536,6 +5539,7 @@ Gender: Male
 Music: Hiker
 Double Battle: No
 AI: Basic Trainer
+Starting Status: Weather Sun
 
 Magcargo
 Ability: Weak Armor
@@ -5563,6 +5567,7 @@ Gender: Male
 Music: Hiker
 Double Battle: No
 AI: Basic Trainer
+Starting Status: Weather Sun
 
 Weezing
 Ability: Levitate
@@ -7733,6 +7738,7 @@ Music: Female
 Double Battle: No
 AI: Smart Trainer
 Mugshot: Pink
+Starting Status: Weather Sun
 
 Arcanine (M) @ Sitrus Berry
 Ability: Intimidate
@@ -13279,6 +13285,7 @@ Gender: Male
 Music: Hiker
 Double Battle: No
 AI: Basic Trainer
+Starting Status: Weather Sun
 
 Donphan
 Level: 41
@@ -18054,6 +18061,7 @@ Gender: Male
 Music: Cool
 Double Battle: No
 AI: Smart Trainer
+Starting Status: Weather Sun
 
 Kecleon @ Assault Vest
 Ability: Protean
@@ -18116,6 +18124,7 @@ Gender: Female
 Music: Intense
 Double Battle: No
 AI: Basic Trainer
+Starting Status: Weather Sun
 
 Medicham
 Level: 41
@@ -22801,6 +22810,7 @@ Music: Female
 Double Battle: Yes
 AI: Smart Trainer
 Mugshot: Pink
+Starting Status: Weather Sun
 
 Arcanine (M) @ Sitrus Berry
 Ability: Intimidate
@@ -22877,6 +22887,7 @@ Music: Female
 Double Battle: Yes
 AI: Smart Trainer
 Mugshot: Pink
+Starting Status: Weather Sun
 
 Arcanine (M) @ Sitrus Berry
 Ability: Intimidate
@@ -22953,6 +22964,7 @@ Music: Female
 Double Battle: Yes
 AI: Smart Trainer
 Mugshot: Pink
+Starting Status: Weather Sun
 
 Arcanine (M) @ Sitrus Berry
 Ability: Intimidate
@@ -23029,6 +23041,7 @@ Music: Female
 Double Battle: Yes
 AI: Smart Trainer
 Mugshot: Pink
+Starting Status: Weather Sun
 
 Arcanine (M) @ Sitrus Berry
 Ability: Intimidate
