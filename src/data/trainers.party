@@ -3768,6 +3768,7 @@ Gender: Female
 Music: Female
 Double Battle: No
 AI: Basic Trainer / Assume Stab
+Starting Status: Weather Rain
 
 Luvdisc (F) @ Focus Sash
 Ability: Swift Swim
@@ -3852,6 +3853,7 @@ Gender: Female
 Music: Female
 Double Battle: No
 AI: Basic Trainer / Smart Switching / Assume Stab
+Starting Status: Weather Rain
 
 Seaking @ Mystic Water
 Ability: Swift Swim
@@ -4033,6 +4035,7 @@ Gender: Female
 Music: Female
 Double Battle: No
 AI: Basic Trainer / Assume Stab
+Starting Status: Weather Rain
 
 Seaking @ Mystic Water
 Ability: Swift Swim
@@ -4062,6 +4065,7 @@ Gender: Female
 Music: Female
 Double Battle: No
 AI: Basic Trainer / Smart Switching / Assume Stab
+Starting Status: Weather Rain
 
 Azumarill @ Sitrus Berry
 Ability: Huge Power
@@ -4101,6 +4105,7 @@ Gender: Female
 Music: Female
 Double Battle: No
 AI: Basic Trainer / Smart Switching / Assume Stab
+Starting Status: Weather Rain
 
 Gorebyss @ White Herb
 Ability: Swift Swim
@@ -4140,6 +4145,7 @@ Gender: Female
 Music: Female
 Double Battle: No
 AI: Basic Trainer / Smart Switching / Assume Stab
+Starting Status: Weather Rain
 
 Sharpedo @ Focus Sash
 Ability: Speed Boost
@@ -8037,6 +8043,7 @@ Music: Male
 Double Battle: No
 AI: Smart Trainer
 Mugshot: Blue
+Starting Status: Weather Rain
 
 Azumarill (M) @ Shell Bell
 Ability: Huge Power
@@ -8883,6 +8890,7 @@ Gender: Female
 Music: Twins
 Double Battle: No
 AI: Basic Trainer / Smart Switching / Assume Stab
+Starting Status: Weather Rain
 
 Azumarill @ Sitrus Berry
 Ability: Huge Power
@@ -13311,6 +13319,7 @@ Gender: Female
 Music: Twins
 Double Battle: No
 AI: Basic Trainer / Assume Stab
+Starting Status: Weather Rain
 
 Milotic @ Leftovers
 Ability: Marvel Scale
@@ -17143,6 +17152,7 @@ Gender: Female
 Music: Female
 Double Battle: No
 AI: Basic Trainer / Assume Stab
+Starting Status: Weather Rain
 
 Luvdisc @ Focus Sash
 Ability: Swift Swim
@@ -17172,6 +17182,7 @@ Gender: Female
 Music: Female
 Double Battle: No
 AI: Basic Trainer / Smart Switching / Assume Stab
+Starting Status: Weather Rain
 
 Whiscash (F) @ Rindo Berry
 Ability: Hydration
@@ -24006,6 +24017,7 @@ Music: Male
 Double Battle: Yes
 AI: Smart Trainer
 Mugshot: Blue
+Starting Status: Weather Rain
 
 Azumarill (M) @ Shell Bell
 Ability: Huge Power
@@ -24082,6 +24094,7 @@ Music: Male
 Double Battle: Yes
 AI: Smart Trainer
 Mugshot: Blue
+Starting Status: Weather Rain
 
 Azumarill (M) @ Shell Bell
 Ability: Huge Power
@@ -24158,6 +24171,7 @@ Music: Male
 Double Battle: Yes
 AI: Smart Trainer
 Mugshot: Blue
+Starting Status: Weather Rain
 
 Azumarill (M) @ Shell Bell
 Ability: Huge Power
@@ -24234,6 +24248,7 @@ Music: Male
 Double Battle: Yes
 AI: Smart Trainer
 Mugshot: Blue
+Starting Status: Weather Rain
 
 Azumarill (M) @ Shell Bell
 Ability: Huge Power
