@@ -186,7 +186,7 @@ const struct BattleWeatherInfo gBattleWeatherInfo[BATTLE_WEATHER_COUNT] = {
         .flag = B_WEATHER_RAIN_PRIMAL,
         .rock = HOLD_EFFECT_DAMP_ROCK,
         .abilityStartMessage = B_MSG_STARTED_PRIMORDIAL_SEA,
-        .moveStartMessage = B_MSG_STARTED_RAIN, // Placeholder
+        .moveStartMessage = B_MSG_STARTED_PRIMAL_RAIN, // Ttime100 updated
         .endMessage = B_MSG_WEATHER_END_RAIN,
         .continuesMessage = B_MSG_WEATHER_TURN_RAIN,
         .animation = B_ANIM_RAIN_CONTINUES,
@@ -222,7 +222,7 @@ const struct BattleWeatherInfo gBattleWeatherInfo[BATTLE_WEATHER_COUNT] = {
         .flag = B_WEATHER_SUN_PRIMAL,
         .rock = HOLD_EFFECT_HEAT_ROCK,
         .abilityStartMessage = B_MSG_STARTED_DESOLATE_LAND,
-        .moveStartMessage = B_MSG_STARTED_SUNLIGHT, // Placeholder
+        .moveStartMessage = B_MSG_STARTED_PRIMAL_SUN, // Ttime100 updated
         .endMessage = B_MSG_WEATHER_END_SUN,
         .continuesMessage = B_MSG_WEATHER_TURN_SUN,
         .animation = B_ANIM_SUN_CONTINUES,
@@ -282,7 +282,7 @@ const struct BattleWeatherInfo gBattleWeatherInfo[BATTLE_WEATHER_COUNT] = {
         .flag = B_WEATHER_STRONG_WINDS,
         .rock = HOLD_EFFECT_NONE,
         .abilityStartMessage = B_MSG_STARTED_STRONG_WINDS,
-        .moveStartMessage = B_MSG_STARTED_RAIN, // Placeholder
+        .moveStartMessage = B_MSG_STARTED_STRONG_WIND, // Ttime100 updated
         .endMessage = B_MSG_WEATHER_END_STRONG_WINDS,
         .continuesMessage = B_MSG_WEATHER_TURN_STRONG_WINDS,
         .animation = B_ANIM_STRONG_WINDS,
@@ -2744,27 +2744,21 @@ bool32 TryFieldEffects(enum FieldEffectCases caseId)
         }
         else if (gStartingStatuses.sunPrimal)
         {
-            gBattleWeather = B_WEATHER_SUN_PRIMAL;
-            gBattleScripting.animArg1 = B_ANIM_SUN_CONTINUES; 
-            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SET_PRIMAL_SUN;
+            effect = SetStartingWeatherStatus(BATTLE_WEATHER_SUN_PRIMAL, TRUE);
             gStartingStatuses.sunPrimal = FALSE;
-            effect = TRUE;
+            return effect;
         }
         else if (gStartingStatuses.rainPrimal)
         {
-            gBattleWeather = B_WEATHER_RAIN_PRIMAL;
-            gBattleScripting.animArg1 = B_ANIM_RAIN_CONTINUES;
-            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SET_PRIMAL_RAIN;
+            effect = SetStartingWeatherStatus(BATTLE_WEATHER_RAIN_PRIMAL, TRUE);
             gStartingStatuses.rainPrimal = FALSE;
-            effect = TRUE;
+            return effect;
         }
         else if (gStartingStatuses.strongWinds)
         {
-            gBattleWeather = B_WEATHER_STRONG_WINDS;
-            gBattleScripting.animArg1 = B_ANIM_STRONG_WINDS; 
-            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SET_STRONG_WINDS;
+            effect = SetStartingWeatherStatus(BATTLE_WEATHER_STRONG_WINDS, TRUE);
             gStartingStatuses.strongWinds = FALSE;
-            effect = TRUE;
+            return effect;
         }
         break;
     case FIELD_EFFECT_OVERWORLD_TERRAIN:   // terrain starting from overworld weather
