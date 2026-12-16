@@ -1217,7 +1217,7 @@ Gender: Female
 Music: Aqua
 Double Battle: No
 AI: Smart Trainer
-Starting Status: RAIN_PRIMAL
+Starting Status: Rain Primal
 
 Sharpedo (M) @ Muscle Band
 Ability: Speed Boost
@@ -1277,7 +1277,7 @@ Gender: Male
 Music: Aqua
 Double Battle: No
 AI: Smart Trainer
-Starting Status: RAIN_PRIMAL
+Starting Status: Rain Primal
 
 Mightyena (M) @ Muscle Band
 Ability: Intimidate
@@ -16751,7 +16751,7 @@ Gender: Male
 Music: Magma
 Double Battle: No
 AI: Smart Trainer
-Starting Status: SUN_PRIMAL
+Starting Status: Sun Primal
 
 Houndoom (M) @ Wise Glasses
 Ability: Flash Fire
@@ -20217,7 +20217,7 @@ Pic: Magma Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
-AI: Basic Trainer
+AI: Basic Trainer / Smart Switching / Assume Stab
 
 Steelix @ Leftovers
 Ability: Sturdy
@@ -20266,7 +20266,7 @@ Pic: Magma Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
-AI: Basic Trainer
+AI: Basic Trainer / Smart Switching / Assume Stab
 
 Torkoal @ Leftovers
 Ability: White Smoke
@@ -20305,7 +20305,7 @@ Pic: Magma Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
-AI: Basic Trainer
+AI: Basic Trainer / Smart Switching / Assume Stab
 
 Camerupt @ Charcoal
 Ability: Solid Rock
@@ -20344,7 +20344,7 @@ Pic: Magma Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
-AI: Basic Trainer
+AI: Basic Trainer / Smart Switching / Assume Stab
 
 Rhyperior @ Assault Vest
 Ability: Solid Rock
@@ -20383,7 +20383,7 @@ Pic: Magma Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
-AI: Basic Trainer
+AI: Basic Trainer / Smart Switching / Assume Stab
 
 Excadrill @ Life Orb
 Ability: Mold Breaker
@@ -20422,7 +20422,7 @@ Pic: Magma Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
-AI: Basic Trainer / Assume Stab
+AI: Basic Trainer / Smart Switching / Assume Stab
 
 Hippowdon @ Smooth Rock
 Ability: Sand Stream
@@ -20451,7 +20451,7 @@ Pic: Magma Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
-AI: Basic Trainer
+AI: Basic Trainer / Smart Switching / Assume Stab
 
 Houndoom @ Life Orb
 Ability: Flash Fire
@@ -20500,7 +20500,7 @@ Pic: Magma Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
-AI: Basic Trainer
+AI: Basic Trainer / Smart Switching / Assume Stab
 
 Gliscor @ Toxic Orb
 Ability: Poison Heal
@@ -20549,7 +20549,7 @@ Pic: Magma Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
-AI: Smart Trainer
+AI: Basic Trainer / Smart Switching / Assume Stab
 
 Porygon2 @ Eviolite
 Ability: Trace
@@ -20598,7 +20598,7 @@ Pic: Magma Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
-AI: Basic Trainer
+AI: Basic Trainer / Smart Switching / Assume Stab
 
 Hippowdon @ Smooth Rock
 Ability: Sand Stream
@@ -20637,8 +20637,7 @@ Pic: Magma Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
-AI: Smart Trainer
-Starting Status: Sun_Primal
+AI: Basic Trainer / Smart Switching / Assume Stab
 
 Steelix @ Leftovers
 Ability: Sturdy
@@ -20687,7 +20686,8 @@ Pic: Magma Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
-AI: Smart Trainer
+AI: Basic Trainer / Smart Switching / Assume Stab
+Starting Status: Weather Sun
 
 Shiftry @ Life Orb
 Ability: Chlorophyll
@@ -20726,7 +20726,7 @@ Pic: Magma Grunt M
 Gender: Male
 Music: Magma
 Double Battle: No
-AI: Smart Trainer
+AI: Basic Trainer / Smart Switching / Assume Stab
 
 Flareon @ Expert Belt
 Ability: Guts
@@ -20765,7 +20765,7 @@ Pic: Magma Grunt F
 Gender: Female
 Music: Magma
 Double Battle: No
-AI: Basic Trainer
+AI: Basic Trainer / Smart Switching / Assume Stab
 
 Ninetales @ Heat Rock
 Ability: Drought
@@ -20804,7 +20804,7 @@ Pic: Magma Grunt F
 Gender: Female
 Music: Magma
 Double Battle: No
-AI: Basic Trainer / Assume Stab
+AI: Basic Trainer / Smart Switching / Assume Stab
 
 Excadrill @ Life Orb
 Ability: Sand Rush
@@ -20833,7 +20833,7 @@ Pic: Magma Grunt F
 Gender: Female
 Music: Magma
 Double Battle: No
-AI: Smart Trainer
+AI: Basic Trainer / Smart Switching / Assume Stab
 
 Zoroark @ Focus Sash
 Ability: Illusion
@@ -20883,7 +20883,7 @@ Gender: Male
 Music: Magma
 Double Battle: No
 AI: Smart Trainer
-Starting Status: Sun_Primal
+Starting Status: Sun Primal
 
 Mightyena (M) @ Expert Belt
 Ability: Intimidate
