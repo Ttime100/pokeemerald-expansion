@@ -766,3 +766,24 @@ text _LilycoveCity_Text_MoveDeletersHouseSign {
 	format ("Someone tried to scratch the old name plate off the sign...\p
 	The phrase “Pokémon moves deleted.”\n is barely legible underneath.$")
 }
+
+script _LilycoveCity_EventScript_Girl {
+	lock
+	faceplayer
+	goto_if_set(FLAG_BADGE07_GET, _LilycoveCity_EventScript_GirlAquaGone)
+	msgbox(LilycoveCity_Text_StrangeCaveInCove, MSGBOX_DEFAULT)
+	release
+	end
+}
+
+script _LilycoveCity_EventScript_GirlAquaGone {
+	msgbox(LilycoveCity_Text_GoingToHyperTrainersHouse, MSGBOX_DEFAULT)
+	release
+	end
+}
+
+text LilycoveCity_Text_GoingToHyperTrainersHouse {
+	format ("I'm going to train my Pokémon with\n"
+	"the Hyper Trainer here in Lilycove.\p"
+	"I just need to find some Bottle Caps!")
+}

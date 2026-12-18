@@ -1519,9 +1519,37 @@ _LilycoveCity_EventScript_MoveDeletersHouseSign::
 	end
 
 
+_LilycoveCity_EventScript_Girl::
+# 771 "data/maps/LilycoveCity/scripts.pory"
+	lock
+# 772 "data/maps/LilycoveCity/scripts.pory"
+	faceplayer
+# 773 "data/maps/LilycoveCity/scripts.pory"
+	goto_if_set FLAG_BADGE07_GET, _LilycoveCity_EventScript_GirlAquaGone
+# 774 "data/maps/LilycoveCity/scripts.pory"
+	msgbox LilycoveCity_Text_StrangeCaveInCove, MSGBOX_DEFAULT
+# 775 "data/maps/LilycoveCity/scripts.pory"
+	release
+	end
+
+
+_LilycoveCity_EventScript_GirlAquaGone::
+# 780 "data/maps/LilycoveCity/scripts.pory"
+	msgbox LilycoveCity_Text_GoingToHyperTrainersHouse, MSGBOX_DEFAULT
+# 781 "data/maps/LilycoveCity/scripts.pory"
+	release
+	end
+
+
 _LilycoveCity_Text_MoveDeletersHouseSign::
 # 765 "data/maps/LilycoveCity/scripts.pory"
 	.string "Someone tried to scratch the old name\n"
 	.string "plate off the sign...\p"
 	.string "The phrase “Pokémon moves deleted.”\n"
 	.string "is barely legible underneath.$"
+
+LilycoveCity_Text_GoingToHyperTrainersHouse::
+# 785 "data/maps/LilycoveCity/scripts.pory"
+	.string "I'm going to train my Pokémon with\n"
+	.string "the Hyper Trainer here in Lilycove.\p"
+	.string "I just need to find some Bottle Caps!$"
