@@ -185,7 +185,7 @@ script FallarborTown_MoveRelearner_EventScript_AskForTrade {
 
 text FallarborTown_MoveRelearnersHouse_Text_HeartScalesForPokemon {
     format("I'm a collector of rare Pokémon.\p"
-    "The only thing I enjoy collecting more\n"
+    "The only things I enjoy collecting more\n"
     "than rare Pokémon are Heart Scales.\p"
     "You wouldn't happen to have any,\nwould you?\p"
     "If you do, I might be willing\nto make a trade.")

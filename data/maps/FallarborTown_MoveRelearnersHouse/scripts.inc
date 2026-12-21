@@ -387,7 +387,7 @@ FallarborTown_MoveRelearner_EventScript_AskForTrade_Text_8:
 FallarborTown_MoveRelearnersHouse_Text_HeartScalesForPokemon::
 # 186 "data/maps/FallarborTown_MoveRelearnersHouse/scripts.pory"
 	.string "I'm a collector of rare Pokémon.\p"
-	.string "The only thing I enjoy collecting more\n"
+	.string "The only things I enjoy collecting more\n"
 	.string "than rare Pokémon are Heart Scales.\p"
 	.string "You wouldn't happen to have any,\n"
 	.string "would you?\p"
