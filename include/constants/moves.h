@@ -908,6 +908,7 @@ enum __attribute__((packed)) Move
     // Add any custom moves here, not further down!
 
     MOVE_FROST_KICK = 848,
+    MOVE_RIPTIDE = 849,
     MOVES_COUNT_CUSTOM,
 
     MOVES_COUNT = MOVES_COUNT_CUSTOM,
