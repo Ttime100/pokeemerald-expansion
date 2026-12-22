@@ -138,12 +138,13 @@ static const struct LevelUpMove sSquirtleLevelUpLearnset[] = {
     LEVEL_UP_MOVE(12, MOVE_BITE),
     LEVEL_UP_MOVE(15, MOVE_WATER_PULSE),
     LEVEL_UP_MOVE(18, MOVE_PROTECT),
-    LEVEL_UP_MOVE(21, MOVE_RAIN_DANCE),
-    LEVEL_UP_MOVE(24, MOVE_AQUA_TAIL),
-    LEVEL_UP_MOVE(27, MOVE_SHELL_SMASH),
-    LEVEL_UP_MOVE(30, MOVE_IRON_DEFENSE),
-    LEVEL_UP_MOVE(33, MOVE_HYDRO_PUMP),
-    LEVEL_UP_MOVE(36, MOVE_WAVE_CRASH),
+    LEVEL_UP_MOVE(22, MOVE_RAIN_DANCE),   // Ttime100 changed from 21
+    LEVEL_UP_MOVE(26, MOVE_AQUA_TAIL),    // Ttime100 changed from 24
+    LEVEL_UP_MOVE(30, MOVE_SHELL_SMASH),  // Ttime100 changed from 27
+    LEVEL_UP_MOVE(35, MOVE_IRON_DEFENSE), // Ttime100 changed from 30
+    LEVEL_UP_MOVE(41, MOVE_HYDRO_PUMP),   // Ttime100 changed from 33
+    LEVEL_UP_MOVE(47, MOVE_SKULL_BASH),   // Ttime100 added
+    LEVEL_UP_MOVE(48, MOVE_WAVE_CRASH),   // Ttime100 changed from 36
     LEVEL_UP_END
 };
 
@@ -160,8 +161,9 @@ static const struct LevelUpMove sWartortleLevelUpLearnset[] = {
     LEVEL_UP_MOVE(30, MOVE_AQUA_TAIL),
     LEVEL_UP_MOVE(35, MOVE_SHELL_SMASH),
     LEVEL_UP_MOVE(40, MOVE_IRON_DEFENSE),
-    LEVEL_UP_MOVE(45, MOVE_HYDRO_PUMP),
-    LEVEL_UP_MOVE(50, MOVE_WAVE_CRASH),
+    LEVEL_UP_MOVE(48, MOVE_HYDRO_PUMP),   // Ttime100 changed from 45
+    LEVEL_UP_MOVE(54, MOVE_SKULL_BASH),   // Ttime100 added
+    LEVEL_UP_MOVE(60, MOVE_WAVE_CRASH),   // Ttime100 changed from 50
     LEVEL_UP_END
 };
 
@@ -180,8 +182,10 @@ static const struct LevelUpMove sBlastoiseLevelUpLearnset[] = {
     LEVEL_UP_MOVE(35, MOVE_SHELL_SMASH),
     LEVEL_UP_MOVE(42, MOVE_IRON_DEFENSE),
     LEVEL_UP_MOVE(45, MOVE_HYDRO_STEAM), // Ttime100 added
-    LEVEL_UP_MOVE(49, MOVE_HYDRO_PUMP),
-    LEVEL_UP_MOVE(56, MOVE_WAVE_CRASH),
+    LEVEL_UP_MOVE(53, MOVE_BODY_PRESS),  // Ttime100 added
+    LEVEL_UP_MOVE(59, MOVE_HYDRO_PUMP),  // Ttime100 changed from 49
+    LEVEL_UP_MOVE(64, MOVE_SKULL_BASH),  // Ttime100 added
+    LEVEL_UP_MOVE(70, MOVE_WAVE_CRASH),  // Ttime100 changed from 56
     LEVEL_UP_END
 };
 #endif //P_FAMILY_SQUIRTLE
