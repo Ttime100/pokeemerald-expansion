@@ -4139,11 +4139,11 @@ const struct SpeciesInfo gSpeciesInfoGen4[] =
 #if P_FAMILY_SPIRITOMB
     [SPECIES_SPIRITOMB] =
     {
-        .baseHP        = 50,
-        .baseAttack    = 92,
+        .baseHP        = 73,  //CHANGED FROM 50
+        .baseAttack    = 108, //CHANGED FROM 92
         .baseDefense   = 108,
         .baseSpeed     = 35,
-        .baseSpAttack  = 92,
+        .baseSpAttack  = 108, //CHANGED FROM 92
         .baseSpDefense = 108,
         .types = MON_TYPES(TYPE_GHOST, TYPE_DARK),
         .catchRate = 100,
