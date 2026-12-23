@@ -5348,7 +5348,7 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
 #if P_FAMILY_SHUCKLE
     [SPECIES_SHUCKLE] =
     {
-        .baseHP        = 20,
+        .baseHP        = 50, // Ttime100 changed from 20
         .baseAttack    = 10,
         .baseDefense   = 230,
         .baseSpeed     = 5,
