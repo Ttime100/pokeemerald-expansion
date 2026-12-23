@@ -7858,12 +7858,12 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
 #if P_FAMILY_SMEARGLE
     [SPECIES_SMEARGLE] =
     {
-        .baseHP        = 55,
-        .baseAttack    = 40, //CHANGED FROM 20
-        .baseDefense   = 35,
-        .baseSpeed     = 75,
-        .baseSpAttack  = 40, //CHANGED FROM 20
-        .baseSpDefense = 45,
+        .baseHP        = 60, //CHANGED FROM 55
+        .baseAttack    = 70, //CHANGED FROM 20
+        .baseDefense   = 75, //CHANGED FROM 35
+        .baseSpeed     = 85, //CHANGED FROM 75
+        .baseSpAttack  = 70, //CHANGED FROM 20
+        .baseSpDefense = 85, //CHANGED FROM 45
         .types = MON_TYPES(TYPE_NORMAL),
         .catchRate = 45,
         .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 88 : 106,
