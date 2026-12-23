@@ -38,6 +38,10 @@ FORMER_LEAGUE_IDS = [
     'TRAINER_DRAKE',
 ]
 
+POSTGAME_BOSS_IDS = [
+    'TRAINER_STEVEN',
+]
+
 LAND_RATES = [13, 13, 13, 10, 10, 10, 10, 10, 5, 4, 1, 1]
 WATER_RATES = [55, 25, 10, 5, 3, 1, 1]
 OLD_ROD_RATES = [70, 30]
@@ -789,10 +793,14 @@ def parse_trainers(path):
             paren_match = re.search(r'\(([^)]+)\)', clean_name)
             species = paren_match.group(1) if paren_match else clean_name
             species = format_display_name(species)
-            mon = {"species": species, "gender": gender, "item": item, "level": "??", "ivs": "31/31/31/31/31/31", "nature": "Hardy", "ability": "Any", "is_shiny": False, "moves": []}
+            mon = {"species": species, "gender": gender, "item": item, "level": "??", "ivs": "31/31/31/31/31/31", "evs": None, "nature": "Hardy", "ability": "Any", "is_shiny": False, "moves": []}
             for line in mon_lines[1:]:
                 if line.startswith("Level:"): mon['level'] = line.split(":")[1].strip()
                 elif line.startswith("IVs:"): mon['ivs'] = line.split(":")[1].strip()
+                elif line.startswith("EVs:"):
+                    ev_val = line.split(":",1)[1].strip()
+                    if ev_val:
+                        mon['evs'] = ev_val
                 elif line.startswith("Nature:"): mon['nature'] = line.split(":")[1].strip()
                 elif line.startswith("Ability:"): mon['ability'] = line.split(":")[1].strip()
                 elif line.startswith("Shiny:"): mon['is_shiny'] = "Yes" in line
@@ -1496,6 +1504,7 @@ def generate_master_guide():
             moves = ''.join([f'<li>{m}</li>' for m in p['moves']])
             held_item = p.get('item', 'None')
             iv_display = p.get('ivs', '31/31/31/31/31/31')
+            ev_display = p.get('evs')
             
             # Colored gender display
             gender_str = ""
@@ -1506,6 +1515,11 @@ def generate_master_guide():
 
             display_species_name = format_display_name(p['species'])
 
+            ev_html = (
+                f'<div style="color: #7f8c8d; font-size: 0.8em; margin-top: 1px;"><b>EVs:</b> {ev_display}</div>'
+                if ev_display else ''
+            )
+
             party_html += f"""<div class="mon-row {row_class}">
                 <img class="mon-img" src="{sprite_url}">
                 <div class="mon-data">
@@ -1513,6 +1527,7 @@ def generate_master_guide():
                     <div style="color: #666; font-size: 0.9em;"><b>{p['nature']}</b> | {p['ability']}</div>
                     <div style="color: #2c3e50; font-size: 0.85em; margin-top: 2px;"><b>Item:</b> {held_item}</div>
                     <div style="color: #7f8c8d; font-size: 0.8em; margin-top: 1px;"><b>IVs:</b> {iv_display}</div>
+                    {ev_html}
                     <ul class="move-list">{moves}</ul>
                 </div>
             </div>"""
@@ -1531,7 +1546,7 @@ def generate_master_guide():
     sorted_map_keys = sorted(map_keys, key=get_story_rank)
     for map_folder in sorted_map_keys:
         map_trainer_list = grouped_trainers[map_folder]
-        regular_trainers = [t for t in map_trainer_list if t['id'] not in CURRENT_LEAGUE_IDS + GYM_LEADER_IDS + FORMER_LEAGUE_IDS]
+        regular_trainers = [t for t in map_trainer_list if t['id'] not in CURRENT_LEAGUE_IDS + GYM_LEADER_IDS + FORMER_LEAGUE_IDS + POSTGAME_BOSS_IDS]
         regular_trainers = consolidate_rival_trainers(regular_trainers)
         if regular_trainers:
             display_map = format_map_name(map_folder)
@@ -1544,8 +1559,9 @@ def generate_master_guide():
     html += '<div id="bosses-view" class="tab-content">'
     for title, id_list in [
         ('Gym Leaders', GYM_LEADER_IDS),
-        ('Current Elite Four', CURRENT_LEAGUE_IDS),
         ('Former League', FORMER_LEAGUE_IDS),
+        ('Current Elite Four', CURRENT_LEAGUE_IDS),
+        ('Post Game', POSTGAME_BOSS_IDS),
     ]:
         html += f'<div class="section-title">{title}</div>'
         for tid in id_list:
