@@ -2745,18 +2745,21 @@ bool32 TryFieldEffects(enum FieldEffectCases caseId)
         else if (gStartingStatuses.sunPrimal)
         {
             effect = SetStartingWeatherStatus(BATTLE_WEATHER_SUN_PRIMAL, TRUE);
+            gBattleStruct->permanentPrimalSun = TRUE;
             gStartingStatuses.sunPrimal = FALSE;
             return effect;
         }
         else if (gStartingStatuses.rainPrimal)
         {
             effect = SetStartingWeatherStatus(BATTLE_WEATHER_RAIN_PRIMAL, TRUE);
+            gBattleStruct->permanentPrimalRain = TRUE;
             gStartingStatuses.rainPrimal = FALSE;
             return effect;
         }
         else if (gStartingStatuses.strongWinds)
         {
             effect = SetStartingWeatherStatus(BATTLE_WEATHER_STRONG_WINDS, TRUE);
+            gBattleStruct->permanentStrongWinds = TRUE;
             gStartingStatuses.strongWinds = FALSE;
             return effect;
         }

@@ -770,6 +770,9 @@ struct BattleStruct
     u8 intimidateActivated:1;
     u8 allowPartingShot:1;
     u8 adrenalineOrbActivated:1; // prevents looping after an adrenaline stat changed
+    u32 permanentPrimalSun:1;   // Ttime100 added
+    u32 permanentPrimalRain:1;  // Ttime100 added
+    u32 permanentStrongWinds:1; // Ttime100 added
 };
 
 struct AiBattleData

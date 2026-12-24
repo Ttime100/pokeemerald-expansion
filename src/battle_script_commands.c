@@ -6420,6 +6420,11 @@ static void Cmd_tryabilityonstatuschange(void)
 
 static void TryClearPrimalWeather(void)
 {
+    if ((gBattleStruct->permanentPrimalSun && (gBattleWeather & B_WEATHER_SUN_PRIMAL))
+     || (gBattleStruct->permanentPrimalRain && (gBattleWeather & B_WEATHER_RAIN_PRIMAL))
+     || (gBattleStruct->permanentStrongWinds && (gBattleWeather & B_WEATHER_STRONG_WINDS)))
+        return;
+    
     for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
     {
         enum Ability ability = GetBattlerAbility(battler);
