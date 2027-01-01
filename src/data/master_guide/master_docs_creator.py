@@ -257,6 +257,9 @@ def load_pokedex_order(path):
 def format_map_name(label):
     if not label:
         return 'Unknown Location'
+    base_key, _ = parse_wild_base_label(label)
+    label = base_key or label
+    label = label.replace('_', ' ')
     if label.startswith('g'):
         label = label[1:]
     label = re.sub(r'_(Land|Water|Fishing|RockSmash)Mons$', '', label)
@@ -939,6 +942,19 @@ def check_duplicate_trainer_locations(maps_directory="data/maps"):
             print(f"⚠️  {t_id} found in: {maps_str}")
     print("============================================================\n")
 
+TIME_OF_DAY_ORDER = ('Morning', 'Day', 'Evening', 'Night')
+
+def parse_wild_base_label(raw_label: str):
+    if not raw_label:
+        return '', 'Default'
+    clean = raw_label[1:] if raw_label.startswith('g') else raw_label
+    clean = re.sub(r'_(Land|Water|Fishing|RockSmash)Mons$', '', clean)
+    for tod in TIME_OF_DAY_ORDER:
+        suffix = f'_{tod}'
+        if clean.endswith(suffix):
+            return clean[:-len(suffix)], tod
+    return clean, 'Default'
+
 def generate_master_guide():
     try:
         with open(WILD_JSON_PATH, 'r', encoding='utf-8') as f:
@@ -953,7 +969,7 @@ def generate_master_guide():
     type_colors = {"Normal": "#A8A77A", "Fire": "#EE8130", "Water": "#6390F0", "Electric": "#F7D02C", "Grass": "#7AC74C", "Ice": "#96D9D6", "Fighting": "#C22E28", "Poison": "#A33EA1", "Ground": "#E2BF65", "Flying": "#A98FF3", "Psychic": "#F95587", "Bug": "#A6B91A", "Rock": "#B6A136", "Ghost": "#735797", "Dragon": "#6F35FC", "Steel": "#B7B7CE", "Dark": "#705746", "Fairy": "#D685AD"}
 
     pokemon_encounters = defaultdict(list)
-    route_cards_data = []
+    route_cards_by_key = {}
 
     check_duplicate_trainer_locations(MAPS_DIR_PATH)
 
@@ -962,8 +978,21 @@ def generate_master_guide():
             if is_ignored_entry(enc):
                 continue
             raw_label = enc.get('base_label', enc.get('map', ''))
+            base_key, time_of_day = parse_wild_base_label(raw_label)
             map_name = format_map_name(raw_label)
-            route_info = {'map_name': map_name, 'raw_label': raw_label, 'methods': {}}
+            route_key = base_key or enc.get('map', map_name)
+
+            route_info = route_cards_by_key.setdefault(route_key, {
+                'map_name': map_name,
+                'raw_label': raw_label,
+                'times': {tod: {} for tod in TIME_OF_DAY_ORDER},
+                'default_methods': {},
+            })
+            target_methods = (
+                route_info['times'][time_of_day]
+                if time_of_day in route_info['times']
+                else route_info['default_methods']
+            )
 
             def process_slice(sub_method_name, mons_slice, rates_slice, curr_map):
                 mons_data = []
@@ -983,13 +1012,14 @@ def generate_master_guide():
                         'rate': rate,
                     })
 
-                    agg_key = (display_species, curr_map, sub_method_name)
+                    agg_key = (display_species, curr_map, sub_method_name, time_of_day)
                     if agg_key not in species_agg:
                         species_agg[agg_key] = {
                             'species': display_species,
                             'raw_species': raw_species,
                             'map_name': curr_map,
                             'method': sub_method_name,
+                            'time_of_day': time_of_day,
                             'min_level': min_lvl,
                             'max_level': max_lvl,
                             'rate': 0,
@@ -1006,10 +1036,10 @@ def generate_master_guide():
                 return mons_data
 
             if 'land_mons' in enc and 'mons' in enc['land_mons']:
-                route_info['methods']['Land'] = process_slice('Land', enc['land_mons']['mons'], LAND_RATES, map_name)
+                target_methods['Land'] = process_slice('Land', enc['land_mons']['mons'], LAND_RATES, map_name)
 
             if 'water_mons' in enc and 'mons' in enc['water_mons']:
-                route_info['methods']['Water'] = process_slice('Water', enc['water_mons']['mons'], WATER_RATES, map_name)
+                target_methods['Water'] = process_slice('Water', enc['water_mons']['mons'], WATER_RATES, map_name)
 
             if 'fishing_mons' in enc and 'mons' in enc['fishing_mons']:
                 all_fishing = enc['fishing_mons']['mons']
@@ -1021,19 +1051,15 @@ def generate_master_guide():
                 if len(all_fishing) >= 10:
                     fishing_groups['Super Rod'] = process_slice('Super Rod', all_fishing[5:10], SUPER_ROD_RATES, map_name)
                 if fishing_groups:
-                    route_info['methods']['Fishing'] = fishing_groups
+                    target_methods['Fishing'] = fishing_groups
 
             if 'rock_smash_mons' in enc and 'mons' in enc['rock_smash_mons']:
-                route_info['methods']['Rock Smash'] = process_slice('Rock Smash', enc['rock_smash_mons']['mons'], ROCK_RATES, map_name)
-
-            if route_info['methods']:
-                route_cards_data.append(route_info)
+                target_methods['Rock Smash'] = process_slice('Rock Smash', enc['rock_smash_mons']['mons'], ROCK_RATES, map_name)
 
     def get_wild_story_rank(raw_label):
         if not raw_label:
             return 9999
-        clean = raw_label[1:] if raw_label.startswith('g') else raw_label
-        clean = re.sub(r'_(Land|Water|Fishing|RockSmash)Mons$', '', clean)
+        clean, _ = parse_wild_base_label(raw_label)
         if clean in WILD_ORDER_OVERRIDES:
             return WILD_ORDER_OVERRIDES[clean]
 
@@ -1044,6 +1070,7 @@ def generate_master_guide():
                 return idx
         return 9999
 
+    route_cards_data = list(route_cards_by_key.values())
     route_cards_data.sort(key=lambda r: get_wild_story_rank(r.get('raw_label', '')))
 
     for r in route_cards_data:
@@ -1118,6 +1145,34 @@ def generate_master_guide():
     .rod-subheading { font-weight: bold; font-size: 0.85em; color: #00695c; margin: 10px 0 4px 0; padding-bottom: 2px; border-bottom: 1px solid #e0f2f1; text-transform: uppercase; letter-spacing: 0.5px; }
     .rod-subheading:first-child { margin-top: 0; }
 
+    .route-card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        border-bottom: 2px solid #eee;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+    }
+    .route-card-header h3 {
+        margin: 0;
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+    .tod-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-left: auto;
+        margin-bottom: 0;
+    }
+    .tod-btn { padding: 6px 12px; font-size: 0.82em; font-weight: 600; border: 1px solid #cbd5e1; background: #f1f5f9; color: #334155; border-radius: 6px; cursor: pointer; transition: 0.15s; }
+    .tod-btn:hover { border-color: #3498db; }
+    .tod-btn.active { background: #3498db; color: #fff; border-color: #3498db; }
+    .tod-panel { display: none; }
+    .tod-panel.active { display: block; }
+
     .pkmn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 15px; }
     .pkmn-card { background: white; border-radius: 10px; padding: 12px; border: 1px solid #e2e8f0; box-shadow: 0 2px 4px rgba(0,0,0,0.04); }
     .pkmn-header { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px; margin-bottom: 8px; }
@@ -1187,6 +1242,9 @@ def generate_master_guide():
     body.dark-mode .form-btn { background: #2d2d2d; color: #fff; border-color: #444; }
     body.dark-mode .form-btn:hover { background: #3498db; }
     body.dark-mode .search-container { background: #121212; }
+    body.dark-mode .tod-btn { background: #2a2a2a; color: #cbd5e1; border-color: #444; }
+    body.dark-mode .tod-btn.active { background: #3498db; color: #fff; border-color: #3498db; }
+    body.dark-mode .route-card-header { border-bottom-color: #333; }
     
     /* Dark Mode Toggle Switch */
     .theme-switch-wrapper { display: flex; align-items: center; position: absolute; right: 40px; top: 50%; transform: translateY(-50%); }
@@ -1327,6 +1385,17 @@ def generate_master_guide():
         localStorage.setItem('theme', isDark ? 'dark' : 'light');
     }
 
+    function switchRouteTod(routeId, tod) {
+        const card = document.getElementById(routeId);
+        if (!card) return;
+        card.querySelectorAll('.tod-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.getAttribute('data-tod') === tod);
+        });
+        card.querySelectorAll('.tod-panel').forEach(panel => {
+            panel.classList.toggle('active', panel.getAttribute('data-tod') === tod);
+        });
+    }
+
     window.addEventListener('DOMContentLoaded', function() {
         if (localStorage.getItem('theme') === 'dark') {
             document.body.classList.add('dark-mode');
@@ -1375,40 +1444,78 @@ def generate_master_guide():
 
         <div id="wild-route-view" class="sub-tab-content">"""
 
-    for r in route_cards_data:
-        map_name = r['map_name']
-        html += f'<div class="card route-card" data-name="{map_name.lower()}"><h3>{map_name}</h3><div style="display: flex; gap: 10px; flex-wrap: wrap;">'
+    def render_methods_html(methods_dict):
+        if not methods_dict:
+            return '<div style="color:#94a3b8; font-size:0.9em; padding:6px 0;">No encounters for this time of day.</div>'
+        out = '<div style="display: flex; gap: 10px; flex-wrap: wrap;">'
         for method_key, method_title in [
             ('Land', 'LAND'),
             ('Water', 'WATER'),
             ('Fishing', 'FISHING'),
             ('Rock Smash', 'ROCK SMASH'),
         ]:
-            if method_key in r['methods']:
-                html += f'<div style="flex: 1; min-width: 220px;"><h4>{method_title}</h4>'
+            if method_key in methods_dict:
+                out += f'<div style="flex: 1; min-width: 220px;"><h4>{method_title}</h4>'
                 if method_key == 'Fishing':
-                    for rod_name, mons in r['methods']['Fishing'].items():
+                    for rod_name, mons in methods_dict['Fishing'].items():
                         if mons:
-                            html += f'<div class="rod-subheading">🎣 {rod_name}</div>'
+                            out += f'<div class="rod-subheading">🎣 {rod_name}</div>'
                             for m in mons:
                                 species = format_display_name(m['species'])
                                 rate_str = f"{m['rate']}%" if m['rate'] > 0 else ''
-                                html += f"""<div style="display:flex; align-items:center; margin-bottom:6px; background:#f9f9f9; padding:6px; border-radius:6px;">
+                                out += f"""<div style="display:flex; align-items:center; margin-bottom:6px; background:#f9f9f9; padding:6px; border-radius:6px;">
                                     <img src="{get_sprite_url(species)}" style="width:32px;">
                                     <div style="flex-grow: 1; font-size:0.8em; margin-left:8px;"><b>{species}</b><br><small>{m['level_str']}</small></div>
                                     <div class="rate-tag">{rate_str}</div>
                                 </div>"""
                 else:
-                    for m in r['methods'][method_key]:
+                    for m in methods_dict[method_key]:
                         species = m['species']
                         rate_str = f"{m['rate']}%" if m['rate'] > 0 else ''
-                        html += f"""<div style="display:flex; align-items:center; margin-bottom:6px; background:#f9f9f9; padding:6px; border-radius:6px;">
+                        out += f"""<div style="display:flex; align-items:center; margin-bottom:6px; background:#f9f9f9; padding:6px; border-radius:6px;">
                             <img src="{get_sprite_url(species)}" style="width:32px;">
                             <div style="flex-grow: 1; font-size:0.8em; margin-left:8px;"><b>{species}</b><br><small>{m['level_str']}</small></div>
                             <div class="rate-tag">{rate_str}</div>
                         </div>"""
+                out += '</div>'
+        out += '</div>'
+        return out
+
+    for idx, r in enumerate(route_cards_data):
+        map_name = r['map_name']
+        route_dom_id = f"route-card-{idx}"
+        times_map = r.get('times', {})
+        default_methods = r.get('default_methods', {})
+
+        available_tods = [tod for tod in TIME_OF_DAY_ORDER if times_map.get(tod)]
+        if not available_tods:
+            available_tods = list(TIME_OF_DAY_ORDER)
+        active_tod = available_tods[0]
+
+        html += f'<div id="{route_dom_id}" class="card route-card" data-name="{map_name.lower()}">'
+
+        if default_methods and not any(times_map.get(tod) for tod in TIME_OF_DAY_ORDER):
+            html += f'<div class="route-card-header"><h3>{map_name}</h3></div>'
+            html += render_methods_html(default_methods)
+        else:
+            html += f'<div class="route-card-header"><h3>{map_name}</h3><div class="tod-tabs">'
+            for tod in TIME_OF_DAY_ORDER:
+                has_data = bool(times_map.get(tod))
+                active_cls = ' active' if tod == active_tod else ''
+                disabled_attr = '' if has_data else ' title="No encounters"'
+                html += (
+                    f'<button type="button" class="tod-btn{active_cls}" data-tod="{tod}"{disabled_attr} '
+                    f'onclick="switchRouteTod(\'{route_dom_id}\', \'{tod}\')">{tod}</button>'
+                )
+            html += '</div></div>'
+
+            for tod in TIME_OF_DAY_ORDER:
+                active_cls = ' active' if tod == active_tod else ''
+                html += f'<div class="tod-panel{active_cls}" data-tod="{tod}">'
+                html += render_methods_html(times_map.get(tod, {}))
                 html += '</div>'
-        html += '</div></div>'
+
+        html += '</div>'
 
     html += """</div>
 
@@ -1431,7 +1538,12 @@ def generate_master_guide():
         forms_dict = base_grouped_encounters.get(base_species, {})
         
         # Calculate total unique locations across all forms
-        total_locs = sum(len(enc_list) for enc_list in forms_dict.values())
+        unique_locs = {
+            enc['map_name']
+            for enc_list in forms_dict.values()
+            for enc in enc_list
+        }
+        total_locs = len(unique_locs)
         header_sprite = get_sprite_url(base_species)
         
         display_name = format_display_name(base_species)
@@ -1567,7 +1679,7 @@ def generate_master_guide():
         for tid in id_list:
             if tid in trainers_dict:
                 html += create_detailed_card(trainers_dict[tid], use_sprite=True)
-    html += '</div></body></html>'
+    html += '</div>'
 
     html += '<div id="pokedex-view" class="tab-content">'
     html += '<table class="pokedex-table">'
@@ -1609,7 +1721,7 @@ def generate_master_guide():
             <td class="s-bst" id="bst-{rid}" style="color: #d35400;"><b>{bst}</b></td>
         </tr>"""
 
-    html += "</tbody></table></div>"
+    html += "</tbody></table></div></body></html>"
 
     OUTPUT_HTML = "src/data/master_guide/Master_Strategy_Guide.html"
 
